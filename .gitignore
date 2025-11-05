@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.log
+
+# Virtual environments
+.venv/
+venv/
+
+# Environment variables
+.env
+env.example
+
+# IDEs/editors
+.vscode/
+.idea/
+
+# Audio/Video files (optional — remove if you want to keep them in Git)
+*.wav
+*.m4a
+
+# OS files
+.DS_Store
+Thumbs.db

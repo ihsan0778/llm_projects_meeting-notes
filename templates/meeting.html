@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Meeting Capture</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/meeting.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Meeting Controls -->
+            <div class="col-md-3">
+                <div class="card meeting-controls">
+                    <div class="card-header">
+                        <h5>🎤 Meeting Controls</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="meeting-timer">
+                            <h3 id="timer">00:00:00</h3>
+                            <p class="text-muted">Meeting Duration</p>
+                        </div>
+                        
+                        <div class="recording-controls">
+                            <button id="startBtn" class="btn btn-success btn-lg w-100 mb-3">
+                                <i class="fas fa-play"></i> Start Meeting
+                            </button>
+                            <button id="stopBtn" class="btn btn-danger btn-lg w-100 mb-3" disabled>
+                                <i class="fas fa-stop"></i> Stop Meeting
+                            </button>
+                            <button id="pauseBtn" class="btn btn-warning btn-lg w-100 mb-3" disabled>
+                                <i class="fas fa-pause"></i> Pause
+                            </button>
+                        </div>
+                        
+                        <div class="meeting-info">
+                            <h6>Meeting Details</h6>
+                            <input type="text" id="meetingTitle" class="form-control mb-2" placeholder="Meeting Title">
+                            <input type="text" id="meetingParticipants" class="form-control mb-2" placeholder="Participants">
+                            <textarea id="meetingAgenda" class="form-control" rows="3" placeholder="Meeting Agenda"></textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Live Stats -->
+                <div class="card mt-3">
+                    <div class="card-header">
+                        <h6>📊 Live Stats</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="stat-item">
+                            <span class="stat-label">Words Transcribed:</span>
+                            <span class="stat-value" id="wordCount">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Action Items:</span>
+                            <span class="stat-value" id="actionCount">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Key Points:</span>
+                            <span class="stat-value" id="keyPointCount">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Live Transcription -->
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5>📝 Live Transcription</h5>
+                        <div class="recording-indicator">
+                            <span id="recordingDot" class="dot"></span>
+                            <span id="recordingStatus">Stopped</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div id="liveTranscription" class="transcription-area">
+                            <p class="text-muted text-center">Start recording to see live transcription...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Live Notes & Actions -->
+            <div class="col-md-3">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>📋 Live Notes</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="liveNotes" class="notes-area">
+                            <p class="text-muted">Notes will appear here...</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card mt-3">
+                    <div class="card-header">
+                        <h5>✅ Action Items</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="liveActions" class="actions-area">
+                            <p class="text-muted">Action items will appear here...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://kit.fontawesome.com/a076d05399.js"></script>
+    <script src="/static/meeting_pcm.js?v=2"></script>
+</body>
+</html>
